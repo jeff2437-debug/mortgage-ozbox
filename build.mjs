@@ -29,6 +29,7 @@ const GUIDES = [
   ['/fortnightly-vs-monthly-repayments/', 'Fortnightly vs monthly repayments', 'Why "half the monthly repayment every fortnight" takes years off a loan.'],
   ['/how-home-loan-interest-is-calculated/', 'How home loan interest is calculated', 'Daily interest, monthly charging, and why the frequency matters a little.'],
   ['/interest-rate-changes/', 'What a rate rise or cut does', 'Repayments at every rate from 4.5% to 8%, and the trick to use after a cut.'],
+  ['/rate-rise-cost-by-loan-size/', 'What a rate rise costs on your loan', 'The extra monthly repayment for a 0.25%, 0.5% or 1% rise, for loans from $300,000 to $1.2 million.'],
   ['/offset-vs-redraw/', 'Offset vs redraw', 'Which saves more, the real differences, and when an offset account is worth its fee.'],
   ['/pay-off-mortgage-in-10-15-or-20-years/', 'Pay off your mortgage in 10, 15 or 20 years', 'The repayment it takes to be debt-free sooner, and the interest it saves.'],
   ['/25-vs-30-year-home-loan/', '25 vs 30-year home loan', 'The real cost of the longer term, and a way to get the best of both.'],
@@ -284,6 +285,7 @@ ${table(['Interest rate', 'Monthly repayment', `Compared with ${R0}%`, 'Total in
 <p class="hint">${money(P0)} loan, 30 years, monthly repayments, interest charged monthly.</p>
 <p>As a rule of thumb, each 0.25% change moves the repayment on this loan by roughly ${money((minOf({ rate: R0 + 0.25 }) - M0), 0)} a month, or about
   ${money((minOf({ rate: R0 + 0.25 }) - M0) / 6, 0)} a month for every ${money(100000)} borrowed.</p>
+<p>For your own loan size, see <a href="/rate-rise-cost-by-loan-size/">what a rate rise costs by loan size</a>.</p>
 <h2>After a rate cut: keep paying the same</h2>
 <p>When rates fall, lenders usually lower your required repayment. If you can afford to keep paying what you paid before, the difference becomes an
   automatic extra repayment. If the rate on this loan dropped from ${R0}% to ${R0 - 0.5}% and you kept paying ${money(M0, 0)} a month, the loan would finish in
@@ -296,6 +298,50 @@ ${table(['Interest rate', 'Monthly repayment', `Compared with ${R0}%`, 'Total in
     faq: [
       ['How much does a 0.25% rate rise add to repayments?', `On a ${money(P0)}, 30-year loan at around ${R0}%, about ${money(minOf({ rate: R0 + 0.25 }) - M0, 0)} a month. Scale it by your loan size: roughly ${money((minOf({ rate: R0 + 0.25 }) - M0) / 6, 0)} a month per ${money(100000)} borrowed.`],
       ['Should I keep my repayments the same when rates fall?', 'If your budget allows, it\'s one of the easiest ways to pay a loan off faster: the difference goes straight to the balance. If you have more expensive debts, paying those off first usually saves more.'],
+    ],
+  });
+}
+
+// Rate rise cost by loan size
+{
+  const sizes = [300000, 400000, 500000, 600000, 750000, 900000, 1000000, 1200000];
+  const rises = [0.25, 0.5, 1];
+  const inc = (P, yrs, d) => minOf({ principal: P, years: yrs, rate: R0 + d }) - minOf({ principal: P, years: yrs, rate: R0 });
+  const rows = sizes.map(P => [money(P), money(minOf({ principal: P }), 0), ...rises.map(d => '+' + money(inc(P, 30, d), 0))]);
+  const terms = [30, 25, 20, 15, 10];
+  const termRows = terms.map(y => [`${y} years`, ...rises.map(d => '+' + money(inc(100000, y, d), 0))]);
+  const q100 = inc(100000, 30, 0.25), q500 = inc(500000, 30, 0.25), q750 = inc(750000, 30, 0.25), h750 = inc(750000, 30, 0.5);
+  const yrCost = q750 * 12;
+  // buffer: extra repayments now at the higher level
+  const buffer = sim({}, minOf({ rate: R0 + 0.5 }));
+  page({
+    path: '/rate-rise-cost-by-loan-size/', h1: 'What a rate rise costs on your home loan', crumbs: [['/guides/', 'Guides']],
+    title: `How Much Will a Rate Rise Cost Me? Extra Repayments by Loan Size | ${SITE_NAME}`,
+    description: `The extra monthly repayment from a 0.25%, 0.5% or 1% interest rate rise on Australian home loans from $300,000 to $1.2 million, plus a quick per-$100,000 rule.`,
+    body: `<p class="lede">A 0.25% rise adds about <strong>${money(q100, 0)} a month for every ${money(100000)}</strong> you owe on a 30-year loan at around ${R0}%. Find your loan size below for the exact figure.</p>
+<h2>Extra monthly repayment by loan size</h2>
+${table(['Loan', `Repayment at ${R0}%`, '+0.25% rise', '+0.5% rise', '+1% rise'], rows, 'Extra repayments by loan size')}
+<p class="hint">Principal and interest, 30 years remaining, monthly repayments, starting from ${R0}%. Lenders usually pass on a cash rate rise to variable rates in full, so a 0.25% cash rate rise typically means 0.25% on your loan.</p>
+<p>On a ${money(500000)} loan a 0.25% rise costs about ${money(q500, 0)} a month. On ${money(750000)} it's about ${money(q750, 0)} a month, or roughly ${money(yrCost, 0)} a year.
+  Two rises in a row (0.5%) add about ${money(h750, 0)} a month on ${money(750000)}.</p>
+<h2>The per-$100,000 rule, by years left on the loan</h2>
+${table(['Years left', '+0.25%', '+0.5%', '+1%'], termRows, 'Extra repayment per $100,000 by years remaining')}
+<p class="hint">Extra monthly repayment for each ${money(100000)} owing. Multiply by your balance in hundreds of thousands: ${money(450000)} owing is 4.5 × the figure.</p>
+<p>The fewer years left, the smaller the jump. More of each repayment is paying off the balance, so the extra interest is a smaller share of what you pay.</p>
+<h2>How to soften a rise</h2>
+<ul>
+<li><strong>Pay the higher amount before the rise arrives.</strong> If you started paying the ${R0 + 0.5}% repayment now on a ${money(P0)} loan, you'd finish in about ${duration(buffer.days)} instead of 30 years, and the habit is already built in if rates do rise.</li>
+<li><strong>Use an offset account.</strong> Savings in offset reduce the interest charged, so they cushion a rise without locking the money away. See <a href="/offset-vs-redraw/">offset vs redraw</a>.</li>
+<li><strong>Ask your lender for a better rate,</strong> or check whether <a href="/refinancing-break-even/">refinancing pays off</a>. A 0.25% cut from your lender cancels out a 0.25% rise.</li>
+<li><strong>Extending the loan term</strong> lowers repayments, but costs a lot more interest overall. Treat it as a last resort.</li>
+</ul>
+<p>Try your own numbers: put your balance and a higher rate into the ${calcLink({ loan: P0, rate: R0 + 0.25, extra: 0 }, 'mortgage calculator')}.</p>
+<h2>More guides</h2>${tiles('/rate-rise-cost-by-loan-size/')}`,
+    faq: [
+      ['How much does a 0.25% rate rise cost per $100,000?', `About ${money(q100, 0)} a month per ${money(100000)} on a 30-year loan at around ${R0}%. It's a little less if you have fewer years left on the loan.`],
+      ['How much will a 0.25% rise add to a $500,000 mortgage?', `About ${money(q500, 0)} a month on a 30-year principal and interest loan at around ${R0}%.`],
+      ['How much will a 0.25% rise add to a $750,000 mortgage?', `About ${money(q750, 0)} a month, or roughly ${money(yrCost, 0)} a year, on a 30-year principal and interest loan at around ${R0}%.`],
+      ['Do banks pass on the full cash rate rise?', 'For variable rate loans they usually do, often taking effect a couple of weeks after the Reserve Bank decision. Fixed rate loans don’t change until the fixed period ends.'],
     ],
   });
 }
