@@ -86,7 +86,7 @@ ${faqHtml}
 </main>
 <footer class="foot"><div class="wrap">
 <p>General information only, not financial advice. Calculations are estimates; your lender's figures will differ a little because of fees, rounding and rate changes. Last reviewed ${REVIEWED}.</p>
-<p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · Sister sites: <a href="https://lotto.ozbox.org/">lotto.ozbox.org</a> · <a href="https://ev.ozbox.org/">ev.ozbox.org</a> · <a href="https://paradox.ozbox.org/">paradox.ozbox.org</a> · <a href="https://fakeaway.ozbox.org/">fakeaway.ozbox.org</a></p>
+<p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · Sister sites: <a href="https://lotto.ozbox.org/">lotto.ozbox.org</a> · <a href="https://ev.ozbox.org/">ev.ozbox.org</a> · <a href="https://paradox.ozbox.org/">paradox.ozbox.org</a> · <a href="https://fakeaway.ozbox.org/">fakeaway.ozbox.org</a> · <a href="https://ozboxprints.etsy.com/" rel="noopener">Art prints (Etsy)</a></p>
 </div></footer>
 ${app ? `<script type="module" src="/assets/app.js?v=${ASSET_V}"></script>` : ''}
 ${CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_BEACON}"}'></script>` : ''}
