@@ -26,7 +26,7 @@ const jsonLd = o => `<script type="application/ld+json">${JSON.stringify(o).repl
 
 const GUIDES = [
   ['/extra-repayments/', 'How much do extra repayments save?', 'What an extra $100, $250 or $500 a month does to a home loan.'],
-  ['/fortnightly-vs-monthly-repayments/', 'Fortnightly vs monthly repayments', 'Why "half the monthly repayment every fortnight" takes years off a loan.'],
+  ['/fortnightly-vs-monthly-repayments/', 'Weekly, fortnightly or monthly repayments?', 'Which repayment frequency pays a loan off fastest, and the trick that makes it work.'],
   ['/how-home-loan-interest-is-calculated/', 'How home loan interest is calculated', 'Daily interest, monthly charging, and why the frequency matters a little.'],
   ['/interest-rate-changes/', 'What a rate rise or cut does', 'Repayments at every rate from 4.5% to 8%, and the trick to use after a cut.'],
   ['/rate-rise-cost-by-loan-size/', 'What a rate rise costs on your loan', 'The extra monthly repayment for a 0.25%, 0.5% or 1% rise, for loans from $300,000 to $1.2 million.'],
@@ -208,10 +208,12 @@ ${table(EXTRA_HEAD, rows800, 'Extra repayments on a $1,000,000 loan')}
   const w = sim({ pay: 'weekly' }, wMin), quarter = sim({ pay: 'weekly' }, M0 / 4);
   const row = (label, amount, per, r) => [label, `${money(amount, 2)} a ${per}`, money(amount * { month: 12, fortnight: 26, week: 52 }[per], 0), duration(r.days), money(r.totalInterest)];
   page({
-    path: '/fortnightly-vs-monthly-repayments/', h1: 'Fortnightly vs monthly mortgage repayments', crumbs: [['/guides/', 'Guides']],
-    title: `Fortnightly vs Monthly Mortgage Repayments: Which Saves More? | ${SITE_NAME}`,
-    description: 'Do fortnightly repayments really pay off a home loan faster? Worked Australian example comparing monthly, fortnightly and weekly repayments.',
-    body: `<p class="lede">Switching to fortnightly repayments is one of the most repeated home loan tips. It works, but only if you do it the right way.</p>
+    path: '/fortnightly-vs-monthly-repayments/', h1: 'Weekly vs fortnightly vs monthly mortgage repayments', crumbs: [['/guides/', 'Guides']],
+    title: `Is Paying Your Mortgage Weekly Better? Weekly vs Fortnightly vs Monthly | ${SITE_NAME}`,
+    description: 'Is paying your mortgage weekly or fortnightly better than monthly? A worked Australian example of how much time and interest each saves, and the trick that makes it work.',
+    body: `<p class="lede"><strong>Short answer:</strong> paying weekly or fortnightly is better than monthly <em>only if you pay a quarter (weekly) or half (fortnightly) of the monthly repayment</em>.
+  On a ${money(P0)} loan at ${R0}% that cuts the loan to about ${duration(half.days)} fortnightly or ${duration(quarter.days)} weekly, saving around ${money(a.totalInterest - half.totalInterest)} or ${money(a.totalInterest - quarter.totalInterest)} in interest.
+  If your lender just converts the monthly minimum to a weekly or fortnightly one, you save very little.</p>
 ${table(['Repayment', 'Amount', 'Paid a year', 'Paid off in', 'Total interest'], [
   row('Monthly (minimum)', M0, 'month', a),
   row('Fortnightly (minimum for 30 years)', fMin, 'fortnight', f),
@@ -226,6 +228,10 @@ ${table(['Repayment', 'Amount', 'Paid a year', 'Paid off in', 'Total interest'],
   onto the loan, and on this example it cuts the loan to ${duration(half.days)} and saves ${money(a.totalInterest - half.totalInterest)}.</p>
 <p>If your lender instead sets the fortnightly repayment as the minimum needed to repay over the same 30 years (${money(fMin, 2)} here), you pay
   almost exactly the same amount per year as monthly, and the loan still takes about 30 years. The small saving comes only from paying a little earlier each month.</p>
+<h2>Is weekly better than fortnightly?</h2>
+<p>Slightly. A quarter of the monthly repayment paid weekly and half paid fortnightly both add up to 13 monthly repayments a year, so almost all the saving is the same.
+  Weekly gets money onto the loan a few days sooner each time, which on this example saves an extra ${money(half.totalInterest - quarter.totalInterest)} over the life of the loan,
+  and finishes ${duration(Math.max(0, half.days - quarter.days))} sooner. If you're paid weekly, it's worth it for the budgeting alone; if you're paid fortnightly, fortnightly gets you nearly all of the benefit.</p>
 <h2>How to do it</h2>
 <p>Ask your lender to set your repayment to <em>half of your current monthly repayment, paid fortnightly</em>, or simply keep the fortnightly
   amount and add the difference as an extra repayment. Lining repayments up with a fortnightly pay cycle also makes budgeting easier.
@@ -233,7 +239,8 @@ ${table(['Repayment', 'Amount', 'Paid a year', 'Paid off in', 'Total interest'],
 <h2>More guides</h2>${tiles('/fortnightly-vs-monthly-repayments/')}`,
     faq: [
       ['Do fortnightly repayments save money?', `Only if you pay more over the year. Paying half the monthly repayment every fortnight adds the equivalent of one extra monthly repayment a year, which on a ${money(P0)}, ${R0}% loan saves about ${money(a.totalInterest - half.totalInterest)}. A fortnightly repayment worked out for the same term saves very little.`],
-      ['Is weekly better than fortnightly?', 'Paying a quarter of the monthly repayment every week works the same way as half-monthly fortnightly: 52 quarter-payments equal 13 monthly repayments. It saves slightly more because money comes off the loan a little sooner.'],
+      ['Is paying your mortgage weekly better?', `Yes, if you pay a quarter of your monthly repayment each week. That adds up to 13 monthly repayments a year instead of 12, which on a ${money(P0)}, ${R0}% loan cuts the loan to about ${duration(quarter.days)} and saves around ${money(a.totalInterest - quarter.totalInterest)}. A weekly repayment worked out for the same 30-year term saves very little.`],
+      ['Is weekly better than fortnightly?', `Only slightly. Paying a quarter of the monthly repayment weekly and half of it fortnightly both add up to 13 monthly repayments a year. Weekly saves a little more, about ${money(half.totalInterest - quarter.totalInterest)} extra on this example, because money comes off the loan a few days sooner.`],
     ],
   });
 }
