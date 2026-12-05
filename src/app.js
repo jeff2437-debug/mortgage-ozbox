@@ -57,6 +57,7 @@ function init(box) {
   <details class="sched"><summary>Year-by-year schedule</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Year-by-year loan schedule"><table id="o-table"></table></div></details>
   <p class="hint">Estimates only. Interest is worked out daily on the balance and added to the loan at the frequency you choose. Lenders' exact methods, fees and rate changes will make real figures differ a little. <a id="o-link" href="#">Link to these figures</a></p>
 </div>`;
+  addSliders(box, { 'f-loan': [50000, 3000000, 5000], 'f-rate': [1, 15, 0.05], 'f-years': [1, 40, 1], 'f-extra': [0, 5000, 50] });
   $('#f-pay').value = st.pay;
   $('#f-charge').value = st.charge;
   const chart = makeChart($('#o-chart'));
@@ -258,3 +259,40 @@ function makeChart(host) {
 }
 function nice(v) { const mag = 10 ** Math.floor(Math.log10(v)); return [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * mag).find(s => s >= v); }
 function short(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'm' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v); }
+
+// ---------- number + slider pairs ----------
+// Gives every ranged number field a slider to its right. The number box stays the
+// source of truth: typing is still allowed (even beyond the slider's range), the
+// slider just follows it, and moving the slider fires the same input/change events
+// the calculator already listens for.
+function addSliders(root, ranges = {}) {
+  const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  for (const inp of root.querySelectorAll('input[type=number]')) {
+    if (inp.dataset.ns || inp.closest('p, .small')) continue;   // skip fields that sit inside a sentence
+    const key = inp.name || inp.id;
+    let r = inp.min !== '' && inp.max !== '' ? [+inp.min, +inp.max, +inp.step || 1] : null;
+    if (ranges[key]) r = ranges[key];
+    if (!r) continue;
+    const [min, max, step = +inp.step || 1] = r;
+    inp.dataset.ns = '1';
+    const host = inp.closest('.field') || inp;
+    const wrap = document.createElement('span');
+    wrap.className = 'ns';
+    host.replaceWith(wrap);
+    const s = document.createElement('input');
+    Object.assign(s, { type: 'range', min, max, step, tabIndex: -1 });
+    s.setAttribute('aria-hidden', 'true');
+    wrap.append(host, s);
+    const sync = () => {
+      const v = parseFloat(proto.get.call(inp));
+      s.value = Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : min;
+    };
+    // keep the slider in step when the calculator sets the value itself (e.g. picking a car)
+    Object.defineProperty(inp, 'value', { configurable: true, get() { return proto.get.call(this); }, set(v) { proto.set.call(this, v); sync(); } });
+    inp.addEventListener('input', sync);
+    const dp = (String(step).split('.')[1] || '').length;
+    s.addEventListener('input', () => { proto.set.call(inp, (+s.value).toFixed(dp)); inp.dispatchEvent(new Event('input', { bubbles: true })); });
+    s.addEventListener('change', () => inp.dispatchEvent(new Event('change', { bubbles: true })));
+    sync();
+  }
+}

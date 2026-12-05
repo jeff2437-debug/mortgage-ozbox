@@ -22,7 +22,7 @@ h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
 /* calculator */
 #calc{min-height:1250px}
 @media(max-width:620px){#calc{min-height:1800px}}
-.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem 1rem;margin:0 0 1rem}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.8rem 1rem;margin:0 0 1rem}
 .inputs label,.inputs legend{display:flex;flex-direction:column;gap:.25rem;font-size:.92rem;color:var(--muted);font-weight:600}
 .field{display:flex;align-items:center;border:1px solid #b9cbc7;border-radius:8px;background:#fff;overflow:hidden}
 .field:focus-within{outline:3px solid #9fd3ce;border-color:var(--accent)}
@@ -86,3 +86,9 @@ footer.foot a{color:var(--accent-d)}
 .rdcost table th[scope=row]{text-align:left;font-weight:600;background:none}
 .rdcost td.diff{font-weight:700;color:#5b21b6}
 .rdcost .hint{margin:.4rem 0 0}
+
+/* number + slider pairs */
+.ns{display:flex;align-items:center;gap:.6rem}
+.ns>.field,.ns>input[type=number]{flex:0 0 auto;width:9rem}
+.ns input[type=range]{flex:1;min-width:70px;margin:0;height:28px;accent-color:var(--accent);cursor:pointer}
+
