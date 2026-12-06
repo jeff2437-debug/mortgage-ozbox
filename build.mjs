@@ -16,6 +16,14 @@ const OUT = 'site';
 const ASSET_V = createHash('md5').update(['src/app.js', 'src/loan.js', 'src/style.css'].map(f => readFileSync(f)).join('')).digest('hex').slice(0, 8);
 const INLINE_CSS = readFileSync('src/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
 
+// ---------- Christmas sale banner for the OzboxPrints Etsy shop
+// Removes itself after the sale: builds after SALE_END leave it out, and pages built
+// before then hide it in the browser once 31 Dec has passed (Brisbane time).
+const SALE_END = Date.parse('2027-01-01T00:00:00+10:00');   // end of 31 Dec 2026, AEST
+const SALE_BANNER = Date.now() < SALE_END ? `<div class="shop-sale" id="shop-sale"><div class="wrap">🎄 <strong>Christmas sale on our art prints:</strong> buy 2 and save 20% (orders AU$15+), or save 30% on orders AU$40+. Ends 31 December. <a href="https://ozboxprints.etsy.com/" rel="noopener">Shop OzboxPrints on Etsy</a></div></div>
+<script>if(Date.now()>=${SALE_END})document.getElementById('shop-sale').remove()</script>` : '';
+
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'assets'), { recursive: true });
 const pages = [];
@@ -78,6 +86,7 @@ ${lds.map(jsonLd).join('\n')}
 <a class="brand" href="/">Mortgage<span> Maths</span></a>
 <nav class="main">${NAV.map(([p, n]) => `<a href="${p}"${p === path ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
 </div></header>
+${SALE_BANNER}
 <main class="wrap">
 ${crumbHtml}
 <h1>${h1}</h1>
