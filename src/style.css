@@ -92,3 +92,7 @@ footer.foot a{color:var(--accent-d)}
 .ns>.field,.ns>input[type=number]{flex:0 0 auto;width:9rem}
 .ns input[type=range]{flex:1;min-width:70px;margin:0;height:28px;accent-color:var(--accent);cursor:pointer}
 
+/* Christmas sale banner (OzboxPrints on Etsy); build.mjs drops it after 31 Dec 2026 */
+.shop-sale{background:#fff4d6;border-bottom:1px solid #ecd9a4;color:#3d2e05;font-size:.92rem;line-height:1.45}
+.shop-sale .wrap{padding:.55rem 1rem}
+.shop-sale a{color:#9a1c1c;font-weight:700;white-space:nowrap}
