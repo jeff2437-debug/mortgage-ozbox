@@ -111,7 +111,7 @@ function init(box) {
       msg.textContent = base + st.extra <= interest1
         ? `A repayment of ${money(base + st.extra, 2)} a ${per} doesn't cover the interest (about ${money(interest1, 0)} a ${per} to start), so the loan would never be repaid.`
         : `At ${money(base + st.extra, 2)} a ${per} this loan wouldn't be repaid within 60 years.`;
-      chart.update([{ pts: plan.points, color: '#c2410c', name: 'Balance' }], 60);
+      chart.update([{ pts: plan.points, color: '#0f7173', name: 'Balance' }], 60);
       $('#o-table').innerHTML = '';
       return;
     }
@@ -177,10 +177,10 @@ ${row('Repayment', money(base + st.extra, 2), money(base + st.extra, 2), 'same')
     msg.textContent = [text, rdNote].filter(Boolean).join(' ');
 
     const series = [];
-    if (b || c) series.push({ pts: a.points, color: '#c2410c', name: st.mode === 'own' ? 'Your repayment only' : 'Minimum repayments' });
-    if (b) series.push({ pts: b.points, color: '#1d5fc4', name: st.extra > 0 && st.offset > 0 ? 'With extra and offset' : st.extra > 0 ? `With ${money(st.extra, 0)} extra` : `With ${money(st.offset, 0)} offset`, dash: !!c });
+    if (b || c) series.push({ pts: a.points, color: '#8792a6', name: st.mode === 'own' ? 'Your repayment only' : 'Minimum repayments' });
+    if (b) series.push({ pts: b.points, color: '#0f7173', name: st.extra > 0 && st.offset > 0 ? 'With extra and offset' : st.extra > 0 ? `With ${money(st.extra, 0)} extra` : `With ${money(st.offset, 0)} offset`, dash: !!c });
     if (c) series.push({ pts: c.points, color: '#7c3aed', name: `${b ? 'Plus' : 'With'} ${money(c.redrawn)} redraw` });
-    if (!series.length) series.push({ pts: a.points, color: '#1d5fc4', name: 'Loan balance' });
+    if (!series.length) series.push({ pts: a.points, color: '#0f7173', name: 'Loan balance' });
     // fit the x-axis to the last payoff (rounded up to a whole year) so the lines end near the right edge
     chart.update(series, Math.max(1, Math.ceil(Math.max(...series.map(s => s.pts[s.pts.length - 1][0])) - 1e-6)));
 
