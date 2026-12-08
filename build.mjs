@@ -126,7 +126,7 @@ function extraRows(principal, extras = [0, 100, 250, 500, 1000]) {
 }
 const EXTRA_HEAD = ['Extra a month', 'Monthly repayment', 'Paid off in', 'Total interest', 'Time and interest saved'];
 
-const calcCard = (attrs = '') => `<section class="card" aria-label="Mortgage payoff calculator"><div id="calc"${attrs}><noscript><p>The calculator needs JavaScript. The worked examples below don't.</p></noscript></div></section>`;
+const calcCard = (attrs = '') => `<section class="card google-auto-ads-ignore" aria-label="Mortgage payoff calculator"><div id="calc"${attrs}><noscript><p>The calculator needs JavaScript. The worked examples below don't.</p></noscript></div></section>`;
 const tiles = (skip = '') => `<div class="tiles">${GUIDES.filter(g => g[0] !== skip).map(([p, t, d]) => `<a class="tile" href="${p}"><h3>${t}</h3><p>${d}</p></a>`).join('')}</div>`;
 
 /* ---------- home: the calculator ---------- */
