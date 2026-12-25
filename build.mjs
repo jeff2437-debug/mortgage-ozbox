@@ -16,11 +16,11 @@ const OUT = 'site';
 const ASSET_V = createHash('md5').update(['src/app.js', 'src/loan.js', 'src/style.css'].map(f => readFileSync(f)).join('')).digest('hex').slice(0, 8);
 const INLINE_CSS = readFileSync('src/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
 
-// ---------- Christmas sale banner for the OzboxPrints Etsy shop
+// ---------- New Year sale banner for the OzboxPrints Etsy shop
 // Removes itself after the sale: builds after SALE_END leave it out, and pages built
-// before then hide it in the browser once 31 Dec has passed (Brisbane time).
-const SALE_END = Date.parse('2027-01-01T00:00:00+10:00');   // end of 31 Dec 2026, AEST
-const SALE_BANNER = Date.now() < SALE_END ? `<div class="shop-sale" id="shop-sale"><div class="wrap">🎄 <strong>Christmas sale on our art prints:</strong> buy 2 and save 20% (orders AU$15+), or save 30% on orders AU$40+. Ends 31 December. <a href="https://ozboxprints.etsy.com/" rel="noopener">Shop OzboxPrints on Etsy</a></div></div>
+// before then hide it in the browser once 31 Jan has passed (Brisbane time).
+const SALE_END = Date.parse('2027-02-01T00:00:00+10:00');   // end of 31 Jan 2027, AEST
+const SALE_BANNER = Date.now() < SALE_END ? `<div class="shop-sale" id="shop-sale"><div class="wrap">🎆 <strong>New Year sale on our art prints:</strong> spend AU$15 and save 20%, or spend AU$40 and save 30%. Ends 31 January. <a href="https://ozboxprints.etsy.com/" rel="noopener">Shop OzboxPrints on Etsy</a></div></div>
 <script>if(Date.now()>=${SALE_END})document.getElementById('shop-sale').remove()</script>` : '';
 
 
