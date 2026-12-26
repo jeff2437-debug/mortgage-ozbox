@@ -107,3 +107,8 @@ footer.foot a{color:var(--ink)}
 .shop-sale a{color:#9a1c1c;font-weight:700;white-space:nowrap}
 
 a:focus-visible,select:focus-visible,summary:focus-visible,input[type=radio]:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Compact controls, matching Ferty Days (Dec 2026) */
+select{box-sizing:border-box;height:34px;min-height:0;line-height:1.2;padding:2px 3px;max-width:min(100%,20rem)}
+.field{box-sizing:border-box;height:34px;min-height:0}
+.field input{padding:2px 3px}
