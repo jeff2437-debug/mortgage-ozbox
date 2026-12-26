@@ -107,3 +107,9 @@ footer.foot a{color:var(--ink)}
 .shop-sale a{color:#9a1c1c;font-weight:700;white-space:nowrap}
 
 a:focus-visible,select:focus-visible,summary:focus-visible,input[type=radio]:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Form controls (Dec 2026): quarter padding; drop-downs, number and date boxes and buttons all 34px tall; drop-downs as wide as their longest option, capped at 20rem so long lists (like car models) stay sensible */
+select,.field{box-sizing:border-box;height:34px;min-height:0;line-height:1.2}
+select{padding:1px 2px;width:max-content;max-width:min(100%,20rem)}
+.field input{padding:1px 2px}
+.field i{padding:0 2px}
